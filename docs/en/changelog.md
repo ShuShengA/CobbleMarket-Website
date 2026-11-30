@@ -1,6 +1,38 @@
 # Changelog
 
-> This page lists the changes for **every version**; the latest is **1.3.9**, followed by all previously released versions below.
+> This page lists the changes for **every version**; the latest is **1.4.0**, followed by all previously released versions below.
+
+## 1.4.0
+
+⚠ **Client and server must be upgraded together** (this version changes network payloads)
+
+### New Feature
+
+- **Teleport panel**: a new Teleport panel is available from the top-left corner of the Quick Actions screen (large world-icon button). The **dimension teleport** tab ships with the Overworld / Nether / End; owners can add / rename / delete categories, add teleport points (coordinates or commands), set a cooldown per point, and use a built-in icon or an uploaded image as the icon. Categories can be limited to **selected dimensions** (hidden and unusable elsewhere). Players can submit **new teleport point requests**, reviewed by anyone with the `cobblemarket.admin.teleport` permission — the review screen has separate "requests / edits" tabs with unread dots and a login reminder for reviewers; players can also **request changes to their own points** (name / icon / coordinates, reviewed again; category and cooldown cannot be changed). Turning off the master switch hides the entry and rejects every teleport request
+- **Spectating HUD buttons**: while spectating, a button row appears below "press U to stop spectating" (**hold Alt** to unlock the mouse) — **night vision** (off by default, disabled automatically when spectating ends), **possess** (instantly possess the spectated player, press sneak to exit), and **broadcast** (invite other online staff to spectate together via a [Join] button in chat; 30-second cooldown; the target is never notified)
+- **Photo editing**: the photo confirm screen gains editing — brush / eraser / stickers / line / circle / ellipse / color picker / undo; stickers include built-in stickers and **creative-inventory item icons** (category tabs + scrolling); while placing a sticker, scroll to scale and Shift+scroll to rotate; brush size has three buttons plus continuous scrolling
+- **Photo tipping**: chat photos can be tipped in the **primary currency or RP** (a tip bar sits under the photo; the RP option is greyed out when player-to-player RP trading is disabled); tips are written to both players' history and the RP audit ledger; banned players cannot tip, and tips on credited photos go to the credited player
+- **Photo credit**: photos can carry a credit (on by default, icon is the credit's head) — the photo shows the head and name at the top-left and tips go to the credited player; a photo that received tips can no longer drop its credit, and photos credited to someone else cannot be edited
+- **Local photo album**: a new album button sits beside the camera button to the right of the item frame — a phone-style grid (photos in frames, slightly enlarged on hover) with view / rename / edit / send / delete; **photos sent to chat are auto-saved to the album**; only the local index is trusted and every photo is verified (images dropped in from outside never show); no count limit, pure client-side — the server does not need to upgrade
+- **Playtime**: the Online Players panel and Player Overview show each player's total playtime on this server (sourced from vanilla statistics, so old players' history is included; AFK time counts); Player Overview can sort by playtime
+- **Gacha shop**: a third mode for custom NPC shops — the prize pool is split into **tiers** (name / weight / chance / shiny and alpha chances / item count range / announcement toggle / **tier color**), with single and ten draws (ten draws off by default, enabled from the detail screen), CSGO-style spin and celebration animations, shiny and per-tier announcements, and a prize log. Prizes are written to Pending Returns first and **granted automatically once the spin finishes** — the screen cannot be closed or left during the spin; only a disconnect or crash leaves prizes in Pending Returns. Full guide in [Custom NPC Shops](/en/custom-shops)
+- **Claim shops: "claim once only"**: a claim period of 0 means each player can claim only once (starter packs / one-off rewards)
+- **altfusion fusion badge**: with the altfusion mod installed, fused Pokémon show the fusion mark icon at the bottom-right of their icon in Pokémon lists
+- **Owner master switches**: two new server config switches, "Teleport" and "Camera / Album" (on by default) — turning one off hides the entry and rejects related requests server-side; "Photo showcase" remains a sub-switch (only blocks sending to chat; taking photos and the album still work)
+
+### Changes
+
+- Non-owner staff can no longer spectate the server owner
+- The player you are spectating is highlighted in green in the Online Players panel (client-side only, so you can tell your current target while switching)
+- Capture coordinates are now stored with the photo (shown on hover in the album detail)
+- New Favorites tab in the sticker picker: right-click any sticker or item icon to favorite it; favorites are stored locally
+- Switch between first / third person (F5) while framing a photo; the view is locked once the shutter is pressed
+- Owners can clear suspicious marks with `/market peekmark clearother` / `clearall`
+- The "Quick Actions" key binding is renamed to "Multi-Function Key"
+
+### Fixes
+
+- Hovering a photo in chat and the photo confirm preview occasionally blanked each other out (the photo turned empty)
 
 ## 1.3.9
 

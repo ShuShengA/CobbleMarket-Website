@@ -54,6 +54,19 @@ Holders of the Meowth·Volt Card / Meowth·Genesis Card get a price discount on 
 - **Hover a slot for full details** (level / form / shiny / ability / IVs / moves / held item for Pokémon; the vanilla tooltip for items), with the claimable count on the last line
 - Every claim is written to the transaction history: the type shows "Claimed" (not a sale), the price shows "Free", and it appears in the full history and the claimer's personal history, never in the admin's personal history
 
+## Gacha shops
+
+Pick the third mode, "Gacha", when creating a shop — players pay once and draw a random prize from the pool (single or ten draws).
+
+- **Creating**: choose the Gacha mode plus the price per draw (same currency as the shop; 0 = free). **Ten draws are off by default** — enable them on the shop detail screen to show the "Ten draws" button (price = unit price × 10); Purple / Black card discounts apply and are shown above the draw buttons
+- **Prize tiers**: the pool is split into up to 8 tiers, each with a name, a weight (its draw chance — players see a per-tier odds overview), a tier color (tints the inside of the pool cells only) and an **announcement toggle**; each tier holds Pokémon (picked from the full species list; right-click to pick forms) or items (picked by creative-inventory group, or use the "hand" button to take the held item with its full enchantments / components), and each entry can carry its own weight
+- **Generation template**: each tier can apply shared generation options — shiny chance / alpha chance (rolled independently), level, ball, size, Dynamax level, tradeable, guaranteed perfect IV count; item tiers can also set an **item count range** (e.g. 1–3, capped by the item's stack size)
+- **Drawing**: a single draw plays a CSGO-style horizontal spin (**no skip**, about 7 seconds), then the won Pokémon / item flies out of the centre cell to celebrate; ten draws spin one band after another (click or press a key to skip) and then open the 10-slot result window
+- **Granting**: prizes are written to Pending Returns first and **granted automatically once the spin finishes** — Pokémon join the party (or the PC when full), items go to the inventory. The screen cannot be closed or left during the spin, so **normal play never produces Pending Returns entries**; only a disconnect or crash leaves prizes pending, to be claimed after logging back in (prizes that do not fit are also left pending with a red-dot reminder)
+- **Announcements**: tiers with the announcement toggle on broadcast every win server-wide; other tiers announce only shiny wins (the broadcast fires when the spin stops)
+- **Records**: the in-shop prize log (server owner / `points.shop`) and the "Gacha" type in transaction history; each draw is booked per prize
+- **Permissions**: editing the pool, creating / deleting gacha shops, the price and the ten-draw toggle all require the `points.shop` node (OP does not count)
+
 ## Records and search
 
 - **Each shop shows its own records**: purchase / claim shops get a "Sales history / Claim history" button at the top (**visible only to the server owner / `points.shop` holders**) listing only that shop's sales / claims. ⚠ Records created before this update carry no shop ID and will not appear here (they remain in the full history)
