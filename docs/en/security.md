@@ -47,7 +47,7 @@ All trading requests enter the server main-thread queue via `server.execute` and
 All fallible checks (blacklist, price limits, quantity, stock, balance) run **before** any charge — no "charged then failed" paths.
 
 ### 3.2 Refund Fallback Chain
-- Outbid: previous bidder's amount instantly returned to pending balance (persisted)
+- Outbid: previous bidder's amount is returned instantly (paid out while online, or kept on the ledger and claimed automatically on next login; persisted)
 - Self re-bid: only the difference is charged (no pending-balance round trip)
 - Purchase with full inventory: full refund; any remainder that cannot fit goes to pending balance
 - Settlement enqueue failure: auction restored to ACTIVE for retry — no asset destruction, no duplicate transfers
