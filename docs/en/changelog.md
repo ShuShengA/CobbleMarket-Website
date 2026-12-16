@@ -1,6 +1,20 @@
 # Changelog
 
-> This page lists the changes for **every version**; the latest is **1.4.1**, followed by all previously released versions below.
+> This page lists the changes for **every version**; the latest is **1.4.2**, followed by all previously released versions below.
+
+## 1.4.2
+
+⚠ **Client and server must be upgraded together** (this version changes network payloads)
+
+### Changes
+
+- Playtime is now always displayed in hours and minutes instead of days
+- The local photo album is now stored per account UUID, so multiple accounts sharing one client no longer mix their photos; existing photos migrate to the first account that opens the album after upgrading
+- Quick commands are now stored on the server per player (per world save in singleplayer), so they survive client updates and device changes; previously bound commands are migrated automatically on first join
+
+### Fixes
+
+- Fixed item names in item gacha announcements not being hoverable in chat
 
 ## 1.4.1
 
