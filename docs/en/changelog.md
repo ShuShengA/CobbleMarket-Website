@@ -1,6 +1,24 @@
 # Changelog
 
-> This page lists the changes for **every version**; the latest is **1.4.2**, followed by all previously released versions below.
+> This page lists the changes for **every version**; the latest is **1.4.3**, followed by all previously released versions below.
+
+## 1.4.3
+
+⚠ **Client and server must be upgraded together** (this version changes network payloads)
+
+### New Features
+
+- **Fusionmon fusion marker**: fused Pokémon show a fusion badge on the bottom-left corner of their icon in Pokémon lists, and a violet ∞ beside the name in hover windows, dialogs and chat announcements (requires the Fusionmon mod)
+
+### Changes
+
+- New "Per-trade counted cap" setting in the Meowth Bank config (default 200,000, 0 = unlimited): caps how much a single trade can count toward the borrowing limit, preventing high-price wash trades from inflating credit
+- Photo showcase cooldown is now its own setting (default 60 s): sending a photo to chat no longer shares the cooldown with Pokémon / item / ID card showcases (still 10 s)
+
+### Fixes
+
+- Fixed a false "Market data save failed" alert when no data actually changed (gacha prizes kept in Pending Claims, claiming nothing, or deleting blacklist / price-limit / shop-snapshot entries that did not exist)
+- Fixed the local photo album still showing / writing the previous account's data after switching accounts in-game (it now reloads using the new account's UUID)
 
 ## 1.4.2
 

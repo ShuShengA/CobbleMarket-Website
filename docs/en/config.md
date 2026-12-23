@@ -6,7 +6,7 @@ Path: `config/cobblemarket.json` (generated on first launch)
 
 **Two ways to edit it:**
 
-1. **In-game (recommended)** — the **Server Config** screen at the bottom of the Admin Panel (**server owners only**) covers fees, limits, durations and switches. Settings are split into per-feature sub-screens: **Pokémon Market / Item Market / Auction House / Buy Orders / Meowth Bank / RP System** (the main screen keeps only the hover stats toggle, the ID Card background and the showcase cooldown). The Pokémon and Item Market sub-screens both show the same "listing duration / pending-claims retention" values — editing either one changes both
+1. **In-game (recommended)** — the **Server Config** screen at the bottom of the Admin Panel (**server owners only**) covers fees, limits, durations and switches. Settings are split into per-feature sub-screens: **Pokémon Market / Item Market / Auction House / Buy Orders / Meowth Bank / RP System** (the main screen keeps only the hover stats toggle, the ID Card background, the showcase cooldown and the photo showcase cooldown). The Pokémon and Item Market sub-screens both show the same "listing duration / pending-claims retention" values — editing either one changes both
 2. **Edit the file directly** — then run `/market reload` to apply changes without a restart
 
 > ⚠ **Currency settings (the `currency` block) are read only at server startup.** After changing them you must restart; `/market reload` will not apply them (it tells you so when it detects a change).
@@ -85,11 +85,12 @@ RP is an optional premium currency. The **master switch is on by default for new
 | `photoEnabled` | `true` | Photo sharing switch: when off, players can still take photos, preview, name them and pick a location, but "Send to chat" is unavailable (the server also rejects uploads). Also toggleable on the in-game Server Config main screen |
 | `photoCaptureEnabled` | `true` | **Camera / album master switch**: when off, the camera and album buttons disappear from Quick Actions (the entry vanishes entirely) and the server rejects photo uploads; `photoEnabled` remains the sub-switch for "Send to chat". Also toggleable on the in-game Server Config main screen |
 | `teleportEnabled` | `true` | **Teleport switch**: when off, the Teleport button disappears from Quick Actions and the server rejects every teleport request (opening, using, requesting, reviewing, editing, deleting). Also toggleable on the in-game Server Config main screen |
-| `shareCooldownSeconds` | `10` | Showcase cooldown in seconds (1–3600): the wait between two showcases by the same player, shared by Pokémon / ID card / item showcases. ⚠ Too small a value floods server chat |
+| `shareCooldownSeconds` | `10` | Showcase / tip cooldown in seconds (1–3600): the wait between two showcases (or photo tips) by the same player, shared by Pokémon / ID card / item showcases and photo tips. ⚠ Too small a value floods server chat |
+| `photoCooldownSeconds` | `60` | Photo showcase cooldown in seconds (1–3600): the wait between two photo showcases (send to chat) by the same player; independent of `shareCooldownSeconds` (the two do not block each other). Also editable in the in-game Server Config main screen |
 | `idCardBackground` | blank | Market ID Card background image file name: put the image into `config/cobblemarket/idcard/` (plain file name, no path); blank = the mod's built-in image. PNG only, max 1MB and max 2048×2048; applies after `/market reload` |
 | `hoverStatsChart` | `false` | Show a stats chart in hover tooltips: when on, Pokémon hover windows draw a stat hexagon (same values as the in-game summary, including fused Pokémon); only hover tooltips are affected — purchase / bid / detail dialogs are not. ⚠ When on, the server calculates stats for every hover info, which may add load when many players hover frequently; when off it costs nothing. Also toggleable on the in-game Server Config main screen (asking for confirmation when enabling) |
 
-> ⚠ `shareCooldownSeconds`, `idCardBackground` and `photoEnabled` can also be edited in the in-game Server Config screen; `shareEnabled` is config-file only for now.
+> ⚠ `shareCooldownSeconds`, `photoCooldownSeconds`, `idCardBackground` and `photoEnabled` can also be edited in the in-game Server Config screen; `shareEnabled` is config-file only for now.
 
 ## Auctions
 
@@ -131,6 +132,7 @@ Off as a whole by default. Enabling it involves lending and the server economy �
 | `finance.ipDebtLimit` | `100000` | Cap on total outstanding debt per IP (blocks alt-account funnelling; server owners exempt; `0` = disabled) |
 | `finance.tradePairWindowDays` | `30` | Same-pair detection window in days (anti wash-trading) |
 | `finance.tradePairMaxTrades` | `3` | Same-pair trade cap |
+| `finance.tradeCountedCap` | `200000` | Per-trade counted cap (`0` = unlimited): caps how much a single trade can count toward the borrowing limit, preventing high-price wash trades from inflating credit |
 | `finance.overdueDays` | 7 / 14 / 30 | Three overdue tiers: `feeDouble` (fees double) / `freeze` (trading frozen) / `badDebt` (written off) |
 | `finance.purpleCard*` | — | Issue cap, credit line, self-apply switch, seven application conditions, application / reissue fees and fee discount for the Meowth·Volt Card. **12 settings in total** |
 | `finance.blackCard*` | — | The same set for the Meowth·Genesis Card. **11 settings in total**; holding a Volt Card is a hard requirement. ⚠ The old `blackCardApplyCredit` (credit requirement) has been removed — a holder's limit is fixed, so that condition was always either satisfied or never satisfiable; the key is ignored in old config files |
