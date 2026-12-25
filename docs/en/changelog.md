@@ -1,6 +1,24 @@
 # Changelog
 
-> This page lists the changes for **every version**; the latest is **1.4.3**, followed by all previously released versions below.
+> This page lists the changes for **every version**; the latest is **1.4.4**, followed by all previously released versions below.
+
+## 1.4.4
+
+⚠ **Client and server must be upgraded together** (this version changes network payloads)
+
+### Changes
+
+- New per-tab shared cooldown for position teleports: right-click a tab to set its cooldown (0 = disabled) — using any point in the tab puts the whole tab on cooldown; a teleport point's own cooldown decides how long that point has to wait (local takes priority)
+- Shop history screens (sale / claim / prize records) no longer repeat the shop name on every row (it is already in the title) and show just "→ player name"; the hover tooltip still shows the full info
+- Position teleport hover window now shows "Visits" (counts successful coordinate teleports; command teleports are not counted or shown)
+- New "Mine" filter button at the top-right of the position teleport screen: shows only teleport points you applied for in the current tab (stays on across tabs, click again to turn off, resets when reopening the screen)
+- New search box in Transaction History, All Transaction History and shop history screens (player / item / Pokémon name); All Loans now has a player-name search
+- Auctions now announce in chat when half of their duration is left and again at one fifth remaining (once per stage, seller excluded; auctions of 5 minutes or less are not announced)
+- "Auction durations (min)" in the auction config is normalized on save: each tier clamped to 5–10080 minutes (5 min – 7 days), deduplicated and sorted ascending, up to 8 tiers
+
+### Fixes
+
+- Fixed teleport point edit requests without a newly picked image resetting the icon to the default (the existing icon is kept now)
 
 ## 1.4.3
 

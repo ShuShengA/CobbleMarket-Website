@@ -97,7 +97,7 @@ RP is an optional premium currency. The **master switch is on by default for new
 | Field | Default | Description |
 |---|---|---|
 | `auctionFeePercent` | `5.0` | Fee percentage charged on the final price (`0` = no fee) |
-| `auctionDurationOptions` | `[720, 1440, 2880, 4320]` | Duration options **in minutes** (defaults = 12h / 24h / 48h / 72h); use as many as you like |
+| `auctionDurationOptions` | `[720, 1440, 2880, 4320]` | Duration options **in minutes** (defaults = 12h / 24h / 48h / 72h); each tier is clamped to 5–10080 minutes (5 min – 7 days), deduplicated and sorted on save, up to 8 tiers |
 | `auctionMinBidIncrement` | `100` | Default minimum bid increment (sellers may override per auction; blank uses this) |
 | `auctionAntiSnipeSeconds` | `120` | Anti-snipe: a bid within this window of the end extends the end time to this many seconds (`0` = off) |
 | `maxAuctionsPerPlayer` | `3` | Max concurrent auctions per player, **Pokémon and items combined** (`0` = unlimited). Keep this small on crowded servers |
