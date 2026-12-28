@@ -106,7 +106,7 @@ Available limit = max(0, credit base − total outstanding debt), then clamped t
   3. Same IP on both sides (buyer is not a server owner) → the trade counts ×0.9
 - **Credit growth cooldown** (default 24 hours, 0 = off): trades don't count toward the limit during the cooldown — the limit grows on a delay, closing the "farm-then-borrow-then-run" window for organized groups
 - **Same-IP debt cap** (`ipDebtLimit`): total outstanding debt of every player who used this IP within 30 days, plus the new loan, must not exceed the cap — blocks alt-army borrowing (server owners exempt; 0 = disabled)
-- **Per-trade counted cap** (`tradeCountedCap`, default 200,000, 0 = unlimited): caps how much a single trade can count toward the borrowing limit, preventing high-price wash trades from inflating credit
+- **Per-trade counted cap** (`tradeCountedCap`, default 200,000, 0 = unlimited): caps how much a single trade can count toward the borrowing limit, preventing high-price wash trades from inflating credit. ⚠ Only affects the credit-limit formula — the card apply "spending" requirement and the ID Card "total volume" count raw buying volume, unaffected by the cap
 
 ## 7. Card system (Meowth·Volt Card / Meowth·Genesis Card)
 
@@ -116,10 +116,10 @@ High-limit credential items — holders get a **fixed borrowing limit** (indepen
 
 - Limit `purpleCardCreditLimit` (default 1M); server-wide cap `purpleCardCount` (default 20, 0 = unlimited)
 - How to get: the owner issues it via `/market card give <player>`; or, with self-apply enabled, players apply via the Volt Card icon on the left of Meowth Bank (the application fee goes to the reserve pool)
-- Seven self-apply conditions (all configurable, 0 = not required): asset (cash balance) / spending (all-time counted buying volume) / credit (credit base) / **net deposit** (demand deposit − outstanding debt, see §3) / Pokédex seen count (includes caught) / Pokédex caught count / clean record
+- Eight self-apply conditions (all configurable, 0 = not required): asset (cash balance) / RP balance (currently held RP) / spending (all-time buying volume, not truncated by the per-trade cap) / credit (credit base) / **net deposit** (demand deposit − outstanding debt, see §3) / Pokédex seen count (includes caught) / Pokédex caught count / clean record
 - Fee discount: market fees are discounted by `purpleCardFeeDiscount` (listing/auction settlement/buy-order fees, stacks with overdue doubling, off by default)
 - Shop discount: purchases in official shops (the main RP Shop / custom NPC shops) are discounted by `purpleCardShopDiscount` (off by default = no discount). ⚠ This is **separate from the fee discount above** — the fee discount covers player-to-player market fees (listing / auction settlement / buy orders), while this only applies to **item prices in official shops**; each custom shop can override it
-- Card holders are exempt from the same-IP debt cap (alts can't hold cards: server-wide cap + seven conditions)
+- Card holders are exempt from the same-IP debt cap (alts can't hold cards: server-wide cap + eight conditions)
 
 ### Meowth·Genesis Card
 
@@ -149,7 +149,7 @@ High-limit credential items — holders get a **fixed borrowing limit** (indepen
 | Deposit daily rate | 0.0001 | Daily interest rate for demand deposits (0.01%/day ≈ 3.65%/year); paid from the reserve pool. **Hard cap guard**: cannot exceed the cheapest loan plan's arbitrage bound (auto-clamped + logged, see §3) |
 | Credit growth cooldown (hours) | 24 | Trades don't count toward the limit during this delay (0 = off) |
 | Same-pair window (days) / cap (trades) | 30 / 3 | Anti-wash-trading window and cap (see §6) |
-| `tradeCountedCap` | 200000 | Per-trade counted cap: caps how much a single trade can count toward the limit, preventing high-price wash trades (0 = unlimited) |
+| `tradeCountedCap` | 200000 | Per-trade counted cap: caps how much a single trade can count toward the limit, preventing high-price wash trades (0 = unlimited); only affects the credit-limit formula, not the card apply "spending" requirement or the ID Card "total volume" |
 | `ipDebtLimit` | 100000 | Same-IP debt cap (see §6). Recommended: 1–3× the limit max; raise it for dorm/cyber-café servers to avoid false positives; 0 = disabled |
 | Overdue sanction days | 7 / 14 / 30 | Thresholds for fee doubling / freeze / bad debt |
 

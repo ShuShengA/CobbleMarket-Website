@@ -1,6 +1,24 @@
 # Changelog
 
-> This page lists the changes for **every version**; the latest is **1.4.4**, followed by all previously released versions below.
+> This page lists the changes for **every version**; the latest is **1.4.5**, followed by all previously released versions below.
+
+## 1.4.5
+
+⚠ **Client and server must be upgraded together** (this version changes network payloads)
+
+### Changes
+
+- Auction listing announcements in chat now show the auction duration at the end (e.g. "(12h)")
+- New "RP balance requirement" condition for Meowth·Volt Card / Genesis Card self-applications (default 0 = not required, placed right below the asset requirement; added to both the condition config screen and the apply screen)
+- Spectating regains cross-dimension following: when the target changes dimension the spectator follows automatically (the possession camera re-attaches afterwards) instead of spectating ending, and targets in other dimensions are no longer rejected; leaving the target's dimension yourself still ends spectating and restores you
+- New "Spectate Config" sub-screen in the server config: a multi-select "Dimension limit" for spectate mode — spectating cannot start in / into the blocked dimensions, and an active session ends and restores the spectator as soon as the target (no follow) or the spectator enters one
+
+### Fixes
+
+- When a player submits a new teleport point request or an edit request, online server owners and players with the teleport permission now get a chat notice immediately (previously they were only reminded on login)
+- Fixed legitimate large trades being cut down by the per-trade cap: the setting now only affects the credit limit; the "Spending requirement" for card applications is no longer capped per trade (anti-abuse rules still apply), and "Total volume" on the ID Card / Player Overview now counts raw buying volume
+- Fixed quick-possessing a player who is riding a moving Pokémon getting cancelled after a second or two
+- Fixed photo icons on teleport buttons showing up heavily pixelated on the position teleport screen (client-side rendering only)
 
 ## 1.4.4
 
